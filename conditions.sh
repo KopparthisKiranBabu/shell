@@ -101,6 +101,7 @@ if [ $USERID -ne 0 ]; then
  echo "run with sudo access"
  exit 1
 fi
+
 echo "installing nginx "
 dnf install nginx -y
 
