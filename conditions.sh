@@ -73,3 +73,18 @@ if [ $USERID -ne 0 ]; then
  echo "run with sudo access"
 fi
 dnf install nginx -y
+
+# Here when we run above program-3, if sudo access is not there means i will execute if statements.
+# Along with if statement, we will get a system error as well.
+# This is because the script is still running even though we got an error because system won't aware of our customized code.
+# we need set manual exit for the code.
+
+# program - 4
+
+USERID=$(id -u)
+
+if [ $USERID -ne 0 ]; then
+ echo "run with sudo access"
+ exit 1
+fi
+dnf install nginx -y
