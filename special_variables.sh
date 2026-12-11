@@ -7,6 +7,8 @@
 
 echo "$1, $2, .. $n These are special variables"
 echo "ALL variables passed to script : $@"
+echo "ALL variables passed to script : $*"
+# $@ and $* difference is $@ will treat the each argument seperately but $* will treat all arguments as sigle argument
 echo "Number of variables passed to script : $#"
 echo "running script name : $0"
 echo "Presnet working directory : $PWD"
@@ -17,6 +19,6 @@ echo "Process id of the script : $$"
 sleep 10 &
 # & is used to make this command run in background
 
-echo "Background process id : $1"
+echo "Process id of recently executed background process : $!"
 echo "Exit status of previous command : $?"
 
