@@ -23,3 +23,11 @@ sleep 10 &
 echo "Process id of recently executed background process : $!"
 echo "Exit status of previous command : $?"
 
+
+To get user id of a user
+USERID=$(id -u)
+echo "User id is : $USERID"
+
+To get root user id
+USERID=$(sudo id -u)
+echo "Rioot User id is : $USERID"
