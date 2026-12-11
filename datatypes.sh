@@ -26,5 +26,5 @@ echo "sum2 is $SUM2"
 #Array
 #Array is list of continous strings
 
-FRUITS=$("Apple" "Banana" "Guava")
+FRUITS=("Apple" "Banana" "Guava")
 echo "Fruits are ${FRUITS[@]}"
