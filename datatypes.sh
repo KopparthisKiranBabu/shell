@@ -32,4 +32,4 @@ echo "Fruits are ${FRUITS[@]}"
 # index starts from 0 and maximum size is size-0
 # ending fruit is ${FRUITS[-1]}
 
-echo "Fruits are ${FRUITS[-1]}"
+echo "Ending Fruit is ${FRUITS[-1]}"
