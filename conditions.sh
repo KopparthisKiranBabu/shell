@@ -67,12 +67,12 @@
 
 # Program 3
 
-USERID=$(id -u)
+# USERID=$(id -u)
 
-if [ $USERID -ne 0 ]; then
- echo "run with sudo access"
-fi
-dnf install nginx -y
+# if [ $USERID -ne 0 ]; then
+#  echo "run with sudo access"
+# fi
+# dnf install nginx -y
 
 # Here when we run above program-3, if sudo access is not there means i will execute if statements.
 # Along with if statement, we will get a system error as well.
