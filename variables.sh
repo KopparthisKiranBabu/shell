@@ -32,7 +32,8 @@ echo "$PERSON1 :: Hey kiran. How's going?"
 echo "$PERSON2 :: Awwww that's a question.... its fine"
 echo "$PERSON1 :: you gone through tough phases but what a comeback with great success story"
 echo "$PERSON2 :: yaa. thanks buddy"
-
+# we can pass the arguments while executing this script i.e sh variable.sh prassu kiran
+# Here prassu will be accessed by $1 and kiran is accessed by $2
 
 
 
@@ -46,5 +47,14 @@ read -s PASSWORD
 echo "Your USERNAME is $USERNAME"
 echo "Your PASSWORD is $PASSWORD"
 
+
+
+#Using dynamic commands and accessing that data while script is executing
+
+TIMESTAMP=$(date)
+echo "Script executed at $TIMESTAMP"
+# Here date is dynamic command. 
+# () these brackets will be used to execute the date command within the braces.
+#  $ symbol is used to access the data which is avaibale in the braces () and it assigns that value to variable TIMESTAMP
 
 
