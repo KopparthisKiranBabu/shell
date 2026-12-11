@@ -106,6 +106,7 @@ dnf install nginx -y
 
 if [ $? -ne 0 ]; then
  echo "installing nginx is failure"
+ exit 1
 else
  echo "installing nginx is successful"
 fi
