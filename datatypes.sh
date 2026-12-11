@@ -16,5 +16,15 @@ echo "sum1 is $SUM1"
 
 NUM3=kiran
 SUM2=$(($NUM1+$NUM3))
+# Inside $((...)) arithmetic expansion, the shell evaluates kiran as an unset shell variable (not a literal string), which defaults to 0 in arithmetic context, computing 100 + 0 = 100.
+# If a variable named kiran exists and holds a valid integer (such as kiran=25), the shell substitutes that value instead (100 + 25 = 125), whereas a non-numeric value causes an arithmetic evaluation error.
 
 echo "sum2 is $SUM2"
+
+
+
+#Array
+#Array is list of continous strings
+
+FRUITS=("Apple" "Banana" "Guava")
+echo "Fruits are ${FRUITS[@]}"
