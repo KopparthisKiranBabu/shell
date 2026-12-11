@@ -2,7 +2,7 @@
 
 #conversation - manual way
 
-echo "friend :: Hey kiran. How's is it going?"
+echo "friend :: Hey kiran. How's going?"
 echo "kiran :: Awwww that's a question.... its fine"
 echo "friend :: you gone through tough phases but what a comeback with great success story"
 echo "kiran :: yaa. thanks buddy"
