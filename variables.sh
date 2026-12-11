@@ -58,3 +58,18 @@ echo "Script executed at $TIMESTAMP"
 #  $ symbol is used to access the data which is avaibale in the braces () and it assigns that value to variable TIMESTAMP
 
 
+# calculate script execution time between start and end using seconds
+
+STARTTIME=$(date +%s)
+# Here %s gives time in seconds
+echo "Script starts at $STARTTIME"
+
+sleep 10
+# This command is used to hold the script for 10 seconds
+
+ENDTIME=$(date +%s)
+echo "Script ended at $ENDTIME"
+
+TOTALTIME=$(($STARTTIME-$ENDTIME))
+# Here first braces are for maths calculation, second braces is for assignng the value to variable using $
+echo "Script run time is $TOTALTIME"
