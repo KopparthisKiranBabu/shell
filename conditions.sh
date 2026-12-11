@@ -81,10 +81,31 @@ dnf install nginx -y
 
 # program - 4
 
+# USERID=$(id -u)
+
+# if [ $USERID -ne 0 ]; then
+#  echo "run with sudo access"
+#  exit 1
+# fi
+# echo "installing nginx "
+# dnf install nginx -y
+
+# Here we set manual exit for the script. if the script detects an error, it will stop executing the script from there.
+# exit 1 command is used for this purpose
+
+# program - 5
+
 USERID=$(id -u)
 
 if [ $USERID -ne 0 ]; then
  echo "run with sudo access"
  exit 1
 fi
+echo "installing nginx "
 dnf install nginx -y
+
+if [ $? -ne 0 ]; then
+ echo "installing nginx is failure"
+else
+ echo "installing nginx is successful"
+fi
