@@ -54,12 +54,21 @@
 # fi
 
 
-Program 2
+# Program 2
 
-USERID=$(sudo id -u)
+# USERID=$(sudo id -u)
 
-if [ $USERID -eq 0 ]; then
- echo "eligible for installation"
-else
- echo "Not eligible for installation"
-fi
+# if [ $USERID -eq 0 ]; then
+#  echo "eligible for installation"
+# else
+#  echo "Not eligible for installation"
+# fi
+
+
+Program 3
+
+USERID=$(id -u)
+
+if [ $USERID -ne 0 ]; then
+ echo "run with sudo access"
+dnf install nginx -y
