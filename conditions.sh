@@ -65,7 +65,7 @@
 # fi
 
 
-Program 3
+# Program 3
 
 USERID=$(id -u)
 
