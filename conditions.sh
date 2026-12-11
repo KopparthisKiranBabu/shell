@@ -42,15 +42,24 @@
 # exit 1 is used to set the exit for the script manually
 
 
+# Program 1
 
-AGE=18
-if [ $AGE -gt 18 ]; then 
- echo "$AGE is eligible to vote"
-elif [ $AGE -lt 18 ]; then
- echo "$AGE is not eligible to vote"
+# AGE=18
+# if [ $AGE -gt 18 ]; then 
+#  echo "$AGE is eligible to vote"
+# elif [ $AGE -lt 18 ]; then
+#  echo "$AGE is not eligible to vote"
+# else
+#  echo "$AGE is just quilified to vote"
+# fi
+
+
+Program 2
+
+USERID=$(sudo id -u)
+
+if [ $USERID -eq 0 ]; then
+ echo "eligible for installation"
 else
- echo "$AGE is just quilified to vote"
+ echo "Not eligible for installation"
 fi
-
-
- 
