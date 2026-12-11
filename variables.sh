@@ -70,6 +70,6 @@ sleep 10
 ENDTIME=$(date +%s)
 echo "Script ended at $ENDTIME"
 
-TOTALTIME=$(($STARTTIME-$ENDTIME))
+TOTALTIME=$(($ENDTIME-$STARTTIME))
 # Here first braces are for maths calculation, second braces is for assignng the value to variable using $
-echo "Script run time is $TOTALTIME"
+echo "Script run time is $TOTALTIME seconds"
