@@ -11,22 +11,58 @@
 #  done
 
 
-USERNAME=$(id -u)
-if [ $USERNAME -ne 0 ]; then
- echo "Run with Sudo Access"
+# USERNAME=$(id -u)
+# if [ $USERNAME -ne 0 ]; then
+#  echo "Run with Sudo Access"
+#  exit 1
+# fi
+
+# echo "You are running with sudo access"
+# read -r -p "enter your package names" -a PACKAGES
+
+# for i in "${PACKAGES[@]}"
+#  do
+#   dnf install $i -y
+#   if [ $? -ne 0 ]; then
+#    echo "$i installation is failure"
+#   else
+#    echo "$i installation is success"
+#   fi
+#  done
+   
+
+
+
+# create a script where we will be giving packages names to install,
+# it should check root access, install given packages, verify whether package is already installed or not,
+# stores logs
+
+mkdir -p /var/log/loops
+LOG_FILE=/var/log/loops/$0
+USERID=$(id -u)
+
+if [ $USERID -ne 0 ]; then
+ echo "Run with sudo access"
  exit 1
 fi
 
-echo "You are running with sudo access"
-read -r -p "enter your package names" -a PACKAGES
+read -r -p "Enter you package names to install" -a PACKAGES
+if [ "${PACKAGES[@]}" -eq 0 ]; then
+ echo "you didn't enter any pakcage name"
+ exit -0
+fi
 
 for i in "${PACKAGES[@]}"
  do
-  dnf install $i -y
+  dnf list installed $i &>> $LOGFILE
   if [ $? -ne 0 ]; then
-   echo "$i installation is failure"
+   echo "$i is installing now"
+   dnf install $i -y &>> $LOGFILE
+   echo "$i installation completed successfully"
   else
-   echo "$i installation is success"
+   echo "$i is already available, skipping now"
   fi
  done
-   
+
+
+  
