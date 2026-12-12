@@ -5,30 +5,38 @@
 
 # Installing multiple applications using functions 
 
-USERNAME=$(id -u)
+# program 1
 
-if [ $USERNAME -ne 0 ]; then
- echo "Run with Sudo Access"
- exit 1
-fi
+# USERNAME=$(id -u)
 
-VALIDATE(){
-  if [ $1 -ne 0 ]; then
-   echo "installing $2 is failure"
-   exit 1
-  else 
-   echo "installing $2 is success"
-  fi
+# if [ $USERNAME -ne 0 ]; then
+#  echo "Run with Sudo Access"
+#  exit 1
+# fi
 
-}
+# VALIDATE(){
+#   if [ $1 -ne 0 ]; then
+#    echo "installing $2 is failure"
+#    exit 1
+#   else 
+#    echo "installing $2 is success"
+#   fi
 
-dnf install nginx -y
-VALIDATE $? nginx
+# }
 
-
-dnf install mysql -y
-VALIDATE $? mysql
+# dnf install nginx -y
+# VALIDATE $? nginx
 
 
-dnf install nodejs -y
-VALIDATE $? nodejs
+# dnf install mysql -y
+# VALIDATE $? mysql
+
+
+# dnf install nodejs -y
+# VALIDATE $? nodejs
+
+
+
+
+
+

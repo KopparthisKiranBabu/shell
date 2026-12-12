@@ -9,16 +9,16 @@ LOG_FILE="$LOG_FOLDER/$0.log"
 # we also created a file for this program to store logs
 
 if [ $USERNAME -ne 0 ]; then
- echo "Run with Sudo Access"
+ echo "Run with Sudo Access" | tee -a $LOG_FILE
  exit 1
 fi
 
 VALIDATE(){
   if [ $1 -ne 0 ]; then
-   echo "installing $2 is failure"
+   echo "installing $2 is failure" | tee -a $LOG_FILE
    exit 1
   else 
-   echo "installing $2 is success"
+   echo "installing $2 is success" | tee -a $LOG_FILE
   fi
 
 }

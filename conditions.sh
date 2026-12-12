@@ -95,19 +95,19 @@
 
 # program - 5
 
-USERID=$(id -u)
+# USERID=$(id -u)
 
-if [ $USERID -ne 0 ]; then
- echo "run with sudo access"
- exit 1
-fi
+# if [ $USERID -ne 0 ]; then
+#  echo "run with sudo access"
+#  exit 1
+# fi
 
-echo "installing nginx "
-dnf install nginx -y
+# echo "installing nginx "
+# dnf install nginx -y
 
-if [ $? -ne 0 ]; then
- echo "installing nginx is failure"
- exit 1
-else
- echo "installing nginx is successful"
-fi
+# if [ $? -ne 0 ]; then
+#  echo "installing nginx is failure"
+#  exit 1
+# else
+#  echo "installing nginx is successful"
+# fi
