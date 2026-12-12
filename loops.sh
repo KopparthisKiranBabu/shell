@@ -12,18 +12,17 @@
 
 
 USERNAME=$(id -u)
-if [ $USERNAME - ne 0 ]; then
+if [ $USERNAME -ne 0 ]; then
  echo "Run with Sudo Access"
  exit 1
 fi
 
 echo "You are running with sudo access"
-echo "give the package names you wish to install"
-read PACKAGES[$@]
+read -r -p "enter your package names" -a Packages 
 
 for i in ${PACKAGES[$@]}
  do
-  dnf install $PACKAGES -y
+  dnf install $i -y
   if [ $? -ne 0 ]; then
    echo "$i installation is failure"
   else
