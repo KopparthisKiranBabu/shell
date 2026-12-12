@@ -10,6 +10,7 @@ LOG_FILE="$LOG_FOLDER/$0.log"
 
 if [ $USERNAME -ne 0 ]; then
  echo "Run with Sudo Access" | tee -a $LOG_FILE
+ # Here tee is command, -a is for append
  exit 1
 fi
 
