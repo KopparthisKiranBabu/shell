@@ -18,9 +18,9 @@ if [ $USERNAME -ne 0 ]; then
 fi
 
 echo "You are running with sudo access"
-read -r -p "enter your package names" -a Packages 
+read -r -p "enter your package names" -a PACKAGES
 
-for i in ${PACKAGES[$@]}
+for i in "${PACKAGES[@]}"
  do
   dnf install $i -y
   if [ $? -ne 0 ]; then
