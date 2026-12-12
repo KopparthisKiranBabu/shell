@@ -37,14 +37,16 @@
 # it should check root access, install given packages, verify whether package is already installed or not,
 # stores logs
 
-mkdir -p /var/log/loops
-LOG_FILE=/var/log/loops/$0
 USERID=$(id -u)
 
 if [ $USERID -ne 0 ]; then
  echo "Run with sudo access"
  exit 1
 fi
+
+mkdir -p /var/log/loops
+LOG_FILE=/var/log/loops/$0
+
 
 read -r -p "Enter you package names to install" -a PACKAGES
 if [ "${PACKAGES[@]}" -eq 0 ]; then
