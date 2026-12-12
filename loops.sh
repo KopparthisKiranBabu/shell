@@ -49,10 +49,13 @@ LOG_FILE=/var/log/loops/$0
 
 
 read -r -p "Enter you package names to install" -a PACKAGES
-if [ "${PACKAGES[@]}" -eq 0 ]; then
+for i in "${PACKAGES[@]}"
+do
+if [ $i -eq 0 ]; then
  echo "you didn't enter any pakcage name"
  exit -0
 fi
+done
 
 for i in "${PACKAGES[@]}"
  do
